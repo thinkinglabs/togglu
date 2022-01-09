@@ -47,6 +47,24 @@ class WorkspacesRequestHandler(BaseHTTPRequestHandler):
         return
 
 
+class ClientsRequestHandler(BaseHTTPRequestHandler):
+    def do_GET(self):
+        with open(os.path.join(THIS_DIR, os.pardir, 'data/clients.json'), 'r') as myfile:
+            data = myfile.read().replace('\n', '')
+
+        # Process an HTTP GET request and return a response with an HTTP 200
+        # status.
+        self.send_response(200)
+        self.send_header('Content-Type', 'application/json')
+        self.end_headers()
+
+        url = urlparse(self.path)
+        if url.path == '/clients':
+            self.wfile.write(bytes(data, "utf-8"))
+
+        return
+
+
 class DetailedReportPaginationRequestHandler(BaseHTTPRequestHandler):
     def do_GET(self):
 

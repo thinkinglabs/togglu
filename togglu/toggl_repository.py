@@ -5,6 +5,7 @@ import requests
 
 from togglu.constants import TOGGL_URL
 from togglu.workspace import Workspace
+from togglu.client import Client
 
 
 class TogglRepository:
@@ -22,6 +23,16 @@ class TogglRepository:
             workspaces.append(Workspace(item['id'], item['name']))
 
         return workspaces
+
+    def clients(self):
+        clients = []
+
+        response = self._toggl(self.base_url, 'clients', 'GET')
+
+        for item in response:
+            clients.append(Client(item['id'], item['name']))
+
+        return clients
 
     def _toggl(self, base_url, request_uri, method, params={},
                headers={'content-type': 'application/json'}):
