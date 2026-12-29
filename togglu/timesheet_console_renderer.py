@@ -13,11 +13,14 @@ class TimesheetConsoleRenderer():
 
         for date_entry in result.entries:
             for client_entry in date_entry.entries:
+                client_name = client_entry.client_name
+                if client_name is None:
+                    client_name = '(no client)'
                 print(
                     f'{date_entry.date.strftime("%x"):<10} | '
-                    f'{client_entry.client_name:<30} | '
-                    f'{client_entry.duration / 1000/60/60:=10.2f}'
+                    f'{client_name:<30} | '
+                    f'{client_entry.duration / 1000 / 60 / 60:=10.2f}'
                 )
 
-        print(f'total hours: {result.get_duration() / 1000/60/60:=4.2f}')
+        print(f'total hours: {result.get_duration() / 1000 / 60 / 60:=4.2f}')
         print(f'days worked: {result.get_days_worked():=4.2f}')
