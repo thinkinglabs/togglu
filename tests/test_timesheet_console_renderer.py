@@ -15,6 +15,27 @@ from togglu.timesheet_response import TimesheetResponse, TimesheetDateEntryRespo
 
 class TestTimesheetConsoleRendererTest(unittest.TestCase):
 
+    @patch('sys.stdout', new_callable=io.StringIO)
+    @patch('togglu.list_timesheet.ListTimesheet')
+    def test_render_without_client(self, list_timesheet, output):
+        day = date(2022, 4, 11)
+        one_hour = 1000 * 60 * 60
+        list_timesheet.execute.return_value = TimesheetResponse([
+            TimesheetDateEntryResponse(day, [
+                TimesheetClientEntryResponse(None, one_hour),
+                TimesheetClientEntryResponse("Acme", 2 * one_hour)
+            ])
+        ], 1, 3 * one_hour)
+
+        TimesheetConsoleRenderer(list_timesheet).render(1234)
+
+        self.assertEqual(output.getvalue().splitlines(), [
+            f'{day.strftime("%x"):<10} | {"(no client)":<30} |       1.00',
+            f'{day.strftime("%x"):<10} | {"Acme":<30} |       2.00',
+            'total hours: 3.00',
+            'days worked: 1.00',
+        ])
+
     @patch('togglu.list_timesheet.ListTimesheet')
     def test_render(self, list_timesheet):
 
