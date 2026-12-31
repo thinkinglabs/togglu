@@ -1,2 +1,0 @@
-flake8
-requests==2.33.0

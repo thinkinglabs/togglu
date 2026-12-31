@@ -2,8 +2,8 @@ all: init test
 .PHONY: init all
 
 init:
-	pip install -r requirements.txt
+	uv sync
 
 test:
-	flake8 ./togglu ./tests
-	python -m unittest -v
+	uv run flake8 ./src ./tests
+	uv run python -m unittest -v
