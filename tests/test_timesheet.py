@@ -109,10 +109,10 @@ class TimeEntriesTestCase(unittest.TestCase):
         self.assertEqual(0, len(time_entries2.entries), 'time_entries2 should have 0 entries')
 
     def test_time_entries_not_equal_to_none(self):
-        self.assertNotEquals(TimeEntries(), None)
+        self.assertNotEqual(TimeEntries(), None)
 
     def test_time_entries_not_equal_to_non_time_entries(self):
-        self.assertNotEquals(TimeEntries(), object)
+        self.assertNotEqual(TimeEntries(), object)
 
     def test_empty_time_entries_are_equal(self):
         self.assertEqual(TimeEntries(), TimeEntries())
