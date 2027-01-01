@@ -23,13 +23,14 @@ class CLI():
         subparsers = self.parser.add_subparsers(title='available subcommands', dest='subcommand', required=True)
         parser_workspaces = subparsers.add_parser('workspaces')
         parser_workspaces.set_defaults(func=self.workspaces)
-        parser_timesheet = subparsers.add_parser('timesheet', formatter_class=self.formatter)
-        parser_timesheet.set_defaults(func=self.timesheet)
-        parser_timesheet.add_argument('--workspace-id', required=True)
-        parser_timesheet.add_argument('--since')
-        parser_timesheet.add_argument('--until')
-        parser_timesheet.add_argument('--client-id')
-        parser_timesheet.add_argument('--tag-id')
+        for name in ('timesheet', 'days-worked'):
+            report = subparsers.add_parser(name, formatter_class=self.formatter)
+            report.set_defaults(func=self.timesheet)
+            report.add_argument('--workspace-id', required=True)
+            report.add_argument('--since')
+            report.add_argument('--until')
+            report.add_argument('--client-id')
+            report.add_argument('--tag-id')
 
     def formatter(self, prog):
         return argparse.HelpFormatter(prog, width=80)
@@ -53,9 +54,6 @@ class CLI():
             )
         )
         renderer.render(
-            args.workspace_id,
-            args.since if hasattr(args, 'since') else None,
-            args.until if hasattr(args, 'until') else None,
-            args.client_id if hasattr(args, 'client_id') else None,
-            args.tag_id if hasattr(args, 'tag_id') else None
+            args.workspace_id, args.since, args.until, args.client_id, args.tag_id,
+            days_only=args.subcommand == 'days-worked'
         )

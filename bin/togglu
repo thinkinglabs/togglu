@@ -5,8 +5,7 @@ import sys
 
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '../src')))
 
-from togglu.togglu import CLI
+from togglu import main
 
 if __name__ == '__main__':
-    cli = CLI(sys.argv[1:])
-    cli.execute()
+    main()

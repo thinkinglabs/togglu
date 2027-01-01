@@ -7,9 +7,13 @@ class TimesheetConsoleRenderer():
     def __init__(self, list_timesheet):
         self.list_timesheet = list_timesheet
 
-    def render(self, workspace_id, since=None, until=None, client_id=None, tag_id=None):
+    def render(self, workspace_id, since=None, until=None, client_id=None, tag_id=None, *, days_only=False):
 
         result = self.list_timesheet.execute(TimesheetQuery(workspace_id, since, until, client_id, tag_id))
+
+        if days_only:
+            print(result.get_days_worked())
+            return
 
         for date_entry in result.entries:
             for client_entry in date_entry.entries:
