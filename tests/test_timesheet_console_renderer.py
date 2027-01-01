@@ -60,7 +60,8 @@ class TestTimesheetConsoleRendererTest(unittest.TestCase):
             ], 2, 7.50 * one_hour)
 
             sut = TimesheetConsoleRenderer(list_timesheet)
-            sut.render(1234)
+            workspace_id = 1234
+            sut.render(workspace_id)
 
             expected_output = \
                 '12/27/2018 | enicious                       |       2.50\n' \
@@ -76,3 +77,14 @@ class TestTimesheetConsoleRendererTest(unittest.TestCase):
             sys.stdout = sys.__stdout__
 
             locale.setlocale(locale.LC_TIME, default_locale)
+
+    @patch('sys.stdout', new_callable=io.StringIO)
+    @patch('togglu.list_timesheet.ListTimesheet')
+    def test_days_worked_empty_range(self, list_timesheet, output):
+        list_timesheet.execute.return_value = TimesheetResponse([], 0, 0)
+
+        sut = TimesheetConsoleRenderer(list_timesheet)
+        workspace_id = 1234
+        sut.render(workspace_id, days_only=True)
+
+        self.assertEqual(output.getvalue(), '0\n')

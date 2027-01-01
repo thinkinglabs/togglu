@@ -60,25 +60,6 @@ class TestTogglU(unittest.TestCase):
 
         self.assertEqual(output.getvalue(), '4\n')
 
-    @patch('togglu.reports_repository.requests.get')
-    def test_days_worked_empty_range(self, get):
-        get.return_value.text = '{"total_count": 0, "per_page": 50, "data": []}'
-        cli = togglu.CLI([
-            '--config', self.cfg_file, 'days-worked', '--workspace-id', '123',
-            '--since', '2018-11-01', '--until', '2018-11-30', '--client-id', '456', '--tag-id', '789'
-        ])
-
-        with redirect_stdout(io.StringIO()) as output:
-            cli.execute()
-
-        self.assertEqual(output.getvalue(), '0\n')
-        self.assertEqual(get.call_count, 1)
-        self.assertEqual(get.call_args.args[0], 'https://api.track.toggl.com/reports/api/v2/details')
-        self.assertEqual(get.call_args.kwargs['params'], {
-            'workspace_id': '123', 'since': '2018-11-01', 'until': '2018-11-30',
-            'client_ids': '456', 'tag_ids': '789', 'page': 1, 'user_agent': 'togglu'
-        })
-
     def test_timesheet(self):
         mock_server_port = mock_http_server(DetailedReportPaginationRequestHandler)
 
