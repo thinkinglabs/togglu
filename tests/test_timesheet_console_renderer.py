@@ -80,7 +80,28 @@ class TestTimesheetConsoleRendererTest(unittest.TestCase):
 
     @patch('sys.stdout', new_callable=io.StringIO)
     @patch('togglu.list_timesheet.ListTimesheet')
-    def test_days_worked_empty_range(self, list_timesheet, output):
+    def test_days_worked(self, list_timesheet, output):
+        one_hour = 1000 * 60 * 60
+
+        list_timesheet.execute.return_value = TimesheetResponse([
+            TimesheetDateEntryResponse(date.fromisoformat("2018-12-27"), [
+                TimesheetClientEntryResponse("enicious", 2.5 * one_hour),
+                TimesheetClientEntryResponse("frontile", 4 * one_hour)
+            ]),
+            TimesheetDateEntryResponse(date.fromisoformat("2018-12-28"), [
+                TimesheetClientEntryResponse("enicious", 1 * one_hour)
+            ])
+        ], 2, 7.50 * one_hour)
+
+        sut = TimesheetConsoleRenderer(list_timesheet)
+        workspace_id = 1234
+        sut.render(workspace_id, days_only=True)
+
+        self.assertEqual(output.getvalue(), '2\n')
+
+    @patch('sys.stdout', new_callable=io.StringIO)
+    @patch('togglu.list_timesheet.ListTimesheet')
+    def test_days_worked_empty(self, list_timesheet, output):
         list_timesheet.execute.return_value = TimesheetResponse([], 0, 0)
 
         sut = TimesheetConsoleRenderer(list_timesheet)
