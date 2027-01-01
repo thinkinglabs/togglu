@@ -21,7 +21,7 @@ class TestCLI(unittest.TestCase):
             expected_output = \
                 'usage: togglu [-h] [--config CONFIG] [--toggl-url TOGGL_URL]\n' \
                 '              [--reports-url REPORTS_URL]\n' \
-                '              {workspaces,timesheet} ...\n' \
+                '              {workspaces,timesheet,days-worked} ...\n' \
                 'togglu: error: the following arguments are required: subcommand\n'
 
             self.assertEqual(actual_output.getvalue(), expected_output)
